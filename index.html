@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoParts Pro — Nairobi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1724;
+  --navy2: #162033;
+  --navy3: #1e2d47;
+  --navy4: #243558;
+  --slate: #2d4163;
+  --border: #1e2d47;
+  --border2: #243558;
+  --gold: #d4a43a;
+  --gold2: #e8c060;
+  --gold-dim: rgba(212,164,58,0.12);
+  --gold-glow: rgba(212,164,58,0.06);
+  --emerald: #10b981;
+  --emerald-dim: rgba(16,185,129,0.1);
+  --rose: #f43f5e;
+  --rose-dim: rgba(244,63,94,0.1);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.1);
+  --sky: #38bdf8;
+  --sky-dim: rgba(56,189,248,0.1);
+  --text: #e8edf5;
+  --text2: #8fa3bc;
+  --text3: #4d6480;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --r: 10px;
+  --r-sm: 6px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Diagonal grid background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: linear-gradient(rgba(212,164,58,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,164,58,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ═══ LAYOUT ═══════════════════════════════════════════════ */
+.shell { display:flex; min-height:100vh; position:relative; z-index:1; }
+
+/* ═══ SIDEBAR ═══════════════════════════════════════════════ */
+.sidebar {
+  width:260px;
+  background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
+  border-right: 1px solid var(--border);
+  display:flex; flex-direction:column;
+  position:fixed; height:100vh;
+  z-index:200; overflow-y:auto;
+}
+
+.brand {
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.brand::after {
+  content:'';
+  position:absolute; bottom:0; left:24px; right:24px; height:1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.brand-logo {
+  display:flex; align-items:center; gap:12px; margin-bottom:4px;
+}
+.brand-icon {
+  width:40px; height:40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  box-shadow: 0 4px 16px rgba(212,164,58,0.3);
+}
+.brand-name {
+  font-family: var(--font-head);
+  font-size:20px; font-weight:800;
+  letter-spacing:0.5px;
+  background: linear-gradient(135deg, var(--text), var(--gold2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.brand-tagline {
+  font-size:11px; color:var(--gold);
+  font-family:var(--font-mono);
+  letter-spacing:2px; text-transform:uppercase;
+}
+
+.nav-menu { padding:16px 0; flex:1; }
+.nav-section {
+  padding:10px 24px 6px;
+  font-size:10px; color:var(--text3);
+  font-family:var(--font-mono);
+  letter-spacing:3px; text-transform:uppercase;
+}
+.nav-item {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 24px; cursor:pointer;
+  color:var(--text2); font-size:14px; font-weight:500;
+  transition:all 0.2s; border-left:3px solid transparent;
+  user-select:none; position:relative;
+}
+.nav-item:hover { background:rgba(255,255,255,0.03); color:var(--text); }
+.nav-item.active {
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  color:var(--gold); border-left-color:var(--gold);
+}
+.nav-item .n-icon {
+  width:32px; height:32px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; background:var(--navy3);
+  transition:all 0.2s;
+}
+.nav-item.active .n-icon { background:var(--gold-dim); }
+.nav-item:hover .n-icon { background:var(--navy4); }
+.nav-badge {
+  margin-left:auto; background:var(--rose);
+  color:#fff; border-radius:12px;
+  padding:2px 8px; font-size:10px;
+  font-family:var(--font-mono); font-weight:600;
+  animation: pulse-badge 2s infinite;
+}
+@keyframes pulse-badge { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+.sidebar-user {
+  padding:16px 24px; border-top:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.user-avatar {
+  width:36px; height:36px; border-radius:50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:14px; color:#0f1724;
+  flex-shrink:0;
+}
+.user-info .user-name { font-size:13px; font-weight:600; }
+.user-info .user-role { font-size:11px; color:var(--text3); }
+
+/* ═══ MAIN ═══════════════════════════════════════════════════ */
+.main { margin-left:260px; flex:1; padding:28px; min-height:100vh; }
+
+/* ═══ TOPBAR ════════════════════════════════════════════════ */
+.topbar {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  margin-bottom:28px; gap:16px;
+}
+.topbar-title { font-family:var(--font-head); font-size:30px; font-weight:700; letter-spacing:-0.5px; }
+.topbar-sub { color:var(--text2); font-size:13px; margin-top:3px; }
+.topbar-actions { display:flex; gap:10px; align-items:center; flex-shrink:0; }
+
+/* ═══ BUTTONS ═══════════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:9px 20px; border-radius:var(--r-sm); border:none;
+  cursor:pointer; font-family:var(--font-head); font-size:14px;
+  font-weight:600; letter-spacing:0.3px; transition:all 0.2s;
+  white-space:nowrap;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color:#0f1724; box-shadow: 0 4px 16px rgba(212,164,58,0.25);
+}
+.btn-gold:hover { transform:translateY(-2px); box-shadow: 0 6px 20px rgba(212,164,58,0.4); }
+.btn-ghost { background:var(--navy3); border:1px solid var(--border2); color:var(--text2); }
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.btn-emerald { background:var(--emerald-dim); border:1px solid var(--emerald); color:var(--emerald); }
+.btn-emerald:hover { background:var(--emerald); color:#0f1724; }
+.btn-rose { background:var(--rose-dim); border:1px solid var(--rose); color:var(--rose); }
+.btn-rose:hover { background:var(--rose); color:#fff; }
+.btn-sm { padding:6px 14px; font-size:13px; }
+.btn-xs { padding:4px 10px; font-size:12px; }
+
+/* ═══ SEARCH ════════════════════════════════════════════════ */
+.search-wrap {
+  display:flex; align-items:center; gap:8px;
+  background:var(--navy2); border:1px solid var(--border);
+  border-radius:var(--r-sm); padding:9px 14px;
+  min-width:280px; transition:border-color 0.2s;
+}
+.search-wrap:focus-within { border-color:var(--gold); }
+.search-wrap input {
+  background:none; border:none; outline:none;
+  color:var(--text); font-family:var(--font-body); font-size:14px; width:100%;
+}
+.search-wrap input::placeholder { color:var(--text3); }
+.search-icon { color:var(--text3); font-size:15px; }
+
+/* ═══ STATS CARDS ═══════════════════════════════════════════ */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+.stat-card {
+  background: var(--navy2);
+  border:1px solid var(--border);
+  border-radius:var(--r); padding:20px 22px;
+  position:relative; overflow:hidden; cursor:default;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform:translateY(-3px); border-color:var(--gold); }
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.stat-card.gold::before { background:linear-gradient(90deg, var(--gold), var(--gold2)); }
+.stat-card.em::before { background:var(--emerald); }
+.stat-card.ro::before { background:var(--rose); }
+.stat-card.sk::before { background:var(--sky); }
+.stat-card-icon {
+  font-size:28px; margin-bottom:12px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+}
+.stat-card-val {
+  font-family:var(--font-mono); font-size:26px; font-weight:600;
+  margin-bottom:2px;
+}
+.stat-card-val.gold { color:var(--gold); }
+.stat-card-val.em { color:var(--emerald); }
+.stat-card-val.ro { color:var(--rose); }
+.stat-card-val.sk { color:var(--sky); }
+.stat-card-label { font-size:12px; color:var(--text2); text-transform:uppercase; letter-spacing:1.5px; font-family:var(--font-mono); }
+.stat-card-trend { font-size:11px; color:var(--text3); margin-top:5px; }
+.stat-bg-icon {
+  position:absolute; bottom:-8px; right:-4px;
+  font-size:60px; opacity:0.05; pointer-events:none;
+}
+
+/* ═══ PANELS ════════════════════════════════════════════════ */
+.panel {
+  background:var(--navy2); border:1px solid var(--border);
+  border-radius:var(--r); overflow:hidden; margin-bottom:24px;
+}
+.panel-head {
+  padding:16px 22px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  background: linear-gradient(90deg, rgba(212,164,58,0.03), transparent);
+}
+.panel-title {
+  font-family:var(--font-head); font-size:17px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.panel-title-icon {
+  width:28px; height:28px; border-radius:6px;
+  background:var(--gold-dim); display:flex; align-items:center;
+  justify-content:center; font-size:14px;
+}
+.panel-body { padding:22px; }
+
+/* ═══ TABLE ═════════════════════════════════════════════════ */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead th {
+  text-align:left; padding:11px 16px;
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--text3); text-transform:uppercase; letter-spacing:1.5px;
+  background:var(--navy3); border-bottom:1px solid var(--border2);
+  font-weight:500;
+}
+thead th:first-child { border-radius:6px 0 0 0; }
+thead th:last-child { border-radius:0 6px 0 0; }
+tbody td {
+  padding:12px 16px; border-bottom:1px solid rgba(30,45,71,0.7);
+  color:var(--text); vertical-align:middle;
+  transition:background 0.15s;
+}
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:hover td { background:rgba(255,255,255,0.02); }
+tbody tr { cursor:default; }
+
+/* ═══ BADGES ════════════════════════════════════════════════ */
+.badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 10px; border-radius:20px;
+  font-size:11px; font-family:var(--font-mono); font-weight:500;
+}
+.badge::before { content:'●'; font-size:8px; }
+.badge-em { background:var(--emerald-dim); color:var(--emerald); border:1px solid rgba(16,185,129,0.25); }
+.badge-ro { background:var(--rose-dim); color:var(--rose); border:1px solid rgba(244,63,94,0.25); }
+.badge-am { background:var(--amber-dim); color:var(--amber); border:1px solid rgba(245,158,11,0.25); }
+.badge-sk { background:var(--sky-dim); color:var(--sky); border:1px solid rgba(56,189,248,0.25); }
+.badge-gold { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(212,164,58,0.25); }
+.badge-gray { background:rgba(255,255,255,0.05); color:var(--text2); border:1px solid var(--border); }
+
+/* ═══ MONO TEXT ═════════════════════════════════════════════ */
+.mono { font-family:var(--font-mono); }
+.part-code { font-family:var(--font-mono); color:var(--gold); font-size:12px; font-weight:600; }
+.price-val { font-family:var(--font-mono); font-weight:600; font-size:14px; }
+.profit-val { font-family:var(--font-mono); color:var(--emerald); font-size:12px; }
+
+/* ═══ PAGES ═════════════════════════════════════════════════ */
+.page { display:none; }
+.page.active {
+  display:block;
+  animation: fadeSlideIn 0.3s ease;
+}
+@keyframes fadeSlideIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ═══ MODALS ════════════════════════════════════════════════ */
+.overlay {
+  position:fixed; inset:0;
+  background:rgba(10,14,22,0.85);
+  backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center;
+  z-index:9000; opacity:0; pointer-events:none;
+  transition:opacity 0.25s;
+}
+.overlay.open { opacity:1; pointer-events:all; }
+.modal {
+  background: linear-gradient(160deg, var(--navy2), var(--navy));
+  border:1px solid var(--border2);
+  border-radius:14px; width:560px; max-width:94vw;
+  max-height:88vh; overflow-y:auto;
+  transform:scale(0.94) translateY(16px);
+  transition:transform 0.25s;
+  box-shadow:var(--shadow);
+}
+.overlay.open .modal { transform:scale(1) translateY(0); }
+.modal-hd {
+  padding:22px 26px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  position:sticky; top:0; z-index:10;
+}
+.modal-title { font-family:var(--font-head); font-size:20px; font-weight:700; }
+.modal-close {
+  width:32px; height:32px; border-radius:6px;
+  background:var(--navy3); border:1px solid var(--border);
+  color:var(--text2); cursor:pointer; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.15s;
+}
+.modal-close:hover { background:var(--rose-dim); border-color:var(--rose); color:var(--rose); }
+.modal-bd { padding:26px; }
+.modal-ft {
+  padding:18px 26px; border-top:1px solid var(--border);
+  display:flex; gap:10px; justify-content:flex-end;
+  background:rgba(10,14,22,0.4);
+}
+
+/* ═══ FORMS ══════════════════════════════════════════════════ */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.fg { display:flex; flex-direction:column; gap:7px; }
+.fg.span2 { grid-column:1/-1; }
+.fg label {
+  font-size:11px; color:var(--text3); text-transform:uppercase;
+  letter-spacing:1.5px; font-family:var(--font-mono);
+}
+.fg input, .fg select, .fg textarea {
+  background:var(--navy3); border:1px solid var(--border2);
+  border-radius:var(--r-sm); color:var(--text);
+  font-family:var(--font-body); font-size:14px;
+  padding:10px 14px; outline:none; transition:border-color 0.2s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-glow);
+}
+.fg select option { background:var(--navy3); }
+.fg textarea { resize:vertical; min-height:80px; }
+.field-hint { font-size:11px; color:var(--text3); margin-top:3px; }
+
+/* ═══ ALERT BANNER ══════════════════════════════════════════ */
+.alert {
+  display:flex; align-items:center; gap:12px;
+  border-radius:var(--r-sm); padding:12px 18px;
+  margin-bottom:22px; font-size:13px;
+}
+.alert-warn { background:var(--amber-dim); border:1px solid rgba(245,158,11,0.3); color:var(--amber); }
+.alert a { color:inherit; text-decoration:underline; cursor:pointer; }
+
+/* ═══ TABS ═══════════════════════════════════════════════════ */
+.tabs { display:flex; border-bottom:1px solid var(--border); margin-bottom:22px; gap:0; }
+.tab {
+  padding:10px 22px; cursor:pointer;
+  font-family:var(--font-head); font-size:14px; font-weight:600;
+  color:var(--text2); border-bottom:2px solid transparent;
+  transition:all 0.2s; letter-spacing:0.3px;
+}
+.tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+.tab:hover:not(.active) { color:var(--text); }
+
+/* ═══ POS LAYOUT ════════════════════════════════════════════ */
+.pos-layout { display:grid; grid-template-columns:1fr 400px; gap:22px; align-items:start; }
+.parts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+.part-tile {
+  background:var(--navy3); border:1px solid var(--border2);
+  border-radius:var(--r); padding:16px; cursor:pointer;
+  transition:all 0.2s; position:relative; overflow:hidden;
+}
+.part-tile::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--gold-glow), transparent);
+  opacity:0; transition:opacity 0.2s;
+}
+.part-tile:hover { border-color:var(--gold); transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.3); }
+.part-tile:hover::after { opacity:1; }
+.part-tile.oos { opacity:0.4; pointer-events:none; }
+.pt-cat { font-size:10px; color:var(--gold); font-family:var(--font-mono); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.pt-name { font-weight:600; font-size:13px; line-height:1.35; margin-bottom:6px; }
+.pt-code { font-family:var(--font-mono); font-size:11px; color:var(--text3); margin-bottom:10px; }
+.pt-bottom { display:flex; justify-content:space-between; align-items:center; }
+.pt-price { font-family:var(--font-mono); font-size:17px; color:var(--gold); font-weight:600; }
+.pt-stock-badge { font-family:var(--font-mono); font-size:11px; padding:2px 7px; border-radius:4px; }
+
+/* ═══ CART ═══════════════════════════════════════════════════ */
+.cart-panel {
+  background:var(--navy2); border:1px solid var(--border);
+  border-radius:var(--r); position:sticky; top:20px;
+  overflow:hidden;
+}
+.cart-head {
+  padding:16px 20px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(90deg, var(--gold-dim), transparent);
+}
+.cart-head-title { font-family:var(--font-head); font-size:18px; font-weight:700; }
+.cart-body { padding:14px; max-height:340px; overflow-y:auto; }
+.cart-item {
+  display:flex; align-items:center; gap:10px;
+  background:var(--navy3); border:1px solid var(--border2);
+  border-radius:var(--r-sm); padding:10px 12px; margin-bottom:8px;
+  transition:border-color 0.15s;
+}
+.cart-item:hover { border-color:var(--border); }
+.ci-info { flex:1; min-width:0; }
+.ci-name { font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ci-code { font-family:var(--font-mono); font-size:11px; color:var(--gold); }
+.ci-price { font-family:var(--font-mono); font-size:12px; color:var(--text2); }
+.qty-ctrl { display:flex; align-items:center; gap:6px; }
+.qty-btn {
+  width:26px; height:26px; border-radius:5px;
+  border:1px solid var(--border2); background:var(--navy);
+  color:var(--text2); cursor:pointer; font-size:15px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.15s; font-weight:700;
+}
+.qty-btn:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.qty-num { font-family:var(--font-mono); font-size:14px; min-width:22px; text-align:center; font-weight:600; }
+.ci-total { font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--text); min-width:70px; text-align:right; }
+.ci-del { color:var(--text3); cursor:pointer; font-size:18px; line-height:1; transition:color 0.15s; padding:0 2px; }
+.ci-del:hover { color:var(--rose); }
+
+.cart-footer { padding:16px 20px; border-top:1px solid var(--border); }
+.cart-line { display:flex; justify-content:space-between; font-size:13px; color:var(--text2); margin-bottom:6px; }
+.cart-line.total {
+  font-family:var(--font-head); font-size:20px; font-weight:700;
+  color:var(--text); border-top:1px solid var(--border); padding-top:10px;
+  margin-top:10px; margin-bottom:14px;
+}
+.cart-line.total span:last-child { color:var(--gold); }
+
+.pay-methods { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.pay-opt {
+  padding:9px; border-radius:var(--r-sm);
+  border:1px solid var(--border2); background:var(--navy3);
+  color:var(--text2); cursor:pointer; font-size:13px;
+  text-align:center; transition:all 0.2s;
+  font-family:var(--font-head); font-weight:600;
+}
+.pay-opt.sel { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.pay-opt:hover:not(.sel) { border-color:var(--text3); color:var(--text); }
+
+/* ═══ CATEGORY FILTER CHIPS ═════════════════════════════════ */
+.chip-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.chip {
+  padding:5px 16px; border-radius:20px; cursor:pointer;
+  font-size:12px; border:1px solid var(--border2);
+  background:var(--navy3); color:var(--text2);
+  transition:all 0.15s; font-family:var(--font-head); font-weight:600;
+}
+.chip.active { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.chip:hover:not(.active) { border-color:var(--text3); color:var(--text); }
+
+/* ═══ REPORTS ════════════════════════════════════════════════ */
+.rpt-kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+.kpi-card {
+  background:var(--navy2); border:1px solid var(--border); border-radius:var(--r); padding:22px;
+}
+.kpi-label { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:1.5px; font-family:var(--font-mono); margin-bottom:8px; }
+.kpi-val { font-family:var(--font-mono); font-size:30px; font-weight:600; }
+.kpi-sub { font-size:12px; color:var(--text2); margin-top:5px; }
+
+.bar-chart { display:flex; align-items:flex-end; gap:6px; height:100px; margin-top:14px; }
+.bar { flex:1; background:var(--gold-dim); border:1px solid rgba(212,164,58,0.2); border-radius:4px 4px 0 0; transition:all 0.3s; position:relative; cursor:pointer; min-height:4px; }
+.bar:hover { background:var(--gold-dim); border-color:var(--gold); }
+.bar:hover::after {
+  content:attr(data-label); position:absolute; top:-28px; left:50%;
+  transform:translateX(-50%); background:var(--navy4); color:var(--text);
+  font-size:11px; padding:2px 6px; border-radius:4px; white-space:nowrap;
+  font-family:var(--font-mono); pointer-events:none;
+}
+
+/* ═══ PROGRESS BAR ═══════════════════════════════════════════ */
+.progress-row { margin-bottom:14px; }
+.progress-head { display:flex; justify-content:space-between; margin-bottom:5px; font-size:12px; }
+.progress-head .label { color:var(--text2); }
+.progress-head .val { font-family:var(--font-mono); color:var(--text); }
+.progress-bar { background:var(--navy3); border-radius:4px; height:8px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:4px; transition:width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ═══ RECEIPT MODAL ═════════════════════════════════════════ */
+.receipt-box {
+  background:#fff; color:#111; border-radius:8px; padding:24px;
+  font-family:var(--font-mono); font-size:12px; line-height:1.6;
+}
+.receipt-box h2 { font-family:var(--font-head); font-size:20px; color:#111; text-align:center; }
+.receipt-hr { border:none; border-top:1px dashed #999; margin:10px 0; }
+
+/* ═══ STOCK INDICATOR ═══════════════════════════════════════ */
+.stock-indicator {
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:var(--font-mono); font-size:13px; font-weight:600;
+}
+.stock-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+/* ═══ TOAST ══════════════════════════════════════════════════ */
+#toast-wrap {
+  position:fixed; bottom:28px; right:28px;
+  display:flex; flex-direction:column; gap:8px;
+  z-index:99999;
+}
+.toast {
+  display:flex; align-items:center; gap:10px;
+  background:var(--navy2); border:1px solid var(--border2);
+  border-radius:var(--r-sm); padding:13px 20px;
+  font-size:13px; box-shadow:var(--shadow);
+  transform:translateX(120%); transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  min-width:240px;
+}
+.toast.show { transform:translateX(0); }
+.toast.success { border-color:var(--emerald); }
+.toast.error { border-color:var(--rose); }
+.toast.warn { border-color:var(--amber); }
+
+/* ═══ EMPTY STATE ════════════════════════════════════════════ */
+.empty { text-align:center; padding:48px 20px; }
+.empty-icon { font-size:52px; margin-bottom:14px; filter:grayscale(0.4); opacity:0.6; }
+.empty-msg { color:var(--text3); font-size:14px; }
+
+/* ═══ INPUT GROUP ════════════════════════════════════════════ */
+.input-group { display:flex; }
+.input-group input { border-radius:var(--r-sm) 0 0 var(--r-sm) !important; flex:1; }
+.input-group .input-addon {
+  background:var(--navy4); border:1px solid var(--border2);
+  border-left:none; border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:0 14px; color:var(--text2); font-size:12px;
+  display:flex; align-items:center; white-space:nowrap;
+  font-family:var(--font-mono);
+}
+
+/* ═══ TWO-COL LAYOUT ════════════════════════════════════════ */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+
+/* ═══ ACTION CELL ════════════════════════════════════════════ */
+.action-cell { display:flex; gap:6px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--slate); border-radius:3px; }
+
+@media(max-width:1100px){
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .pos-layout { grid-template-columns:1fr; }
+}
+@media(max-width:860px){
+  .sidebar { transform:translateX(-100%); }
+  .main { margin-left:0; padding:16px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ════ SIDEBAR ════════════════════════════════════════ -->
+<nav class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-icon">🔧</div>
+      <div class="brand-name">AutoParts Pro</div>
+    </div>
+    <div class="brand-tagline">Nairobi · Vehicle Spares</div>
+  </div>
+
+  <div class="nav-menu">
+    <div class="nav-section">Main</div>
+    <div class="nav-item active" onclick="nav('dashboard')">
+      <div class="n-icon">📊</div> Dashboard
+    </div>
+    <div class="nav-item" onclick="nav('pos')">
+      <div class="n-icon">🛒</div> Point of Sale
+    </div>
+
+    <div class="nav-section">Inventory</div>
+    <div class="nav-item" onclick="nav('inventory')">
+      <div class="n-icon">📦</div> Parts Catalogue
+    </div>
+    <div class="nav-item" onclick="nav('vehicles')">
+      <div class="n-icon">🚗</div> Vehicle Models
+    </div>
+    <div class="nav-item" onclick="nav('suppliers')">
+      <div class="n-icon">🚛</div> Suppliers
+    </div>
+    <div class="nav-item" onclick="nav('restock')">
+      <div class="n-icon">🔄</div> Purchase Orders
+      <span class="nav-badge" id="low-badge" style="display:none">!</span>
+    </div>
+
+    <div class="nav-section">Finance</div>
+    <div class="nav-item" onclick="nav('sales')">
+      <div class="n-icon">💰</div> Sales Ledger
+    </div>
+    <div class="nav-item" onclick="nav('reports')">
+      <div class="n-icon">📈</div> Reports
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" id="user-avatar">M</div>
+    <div class="user-info">
+      <div class="user-name" id="user-name">Manager</div>
+      <div class="user-role">AutoParts Pro</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ MAIN CONTENT ════════════════════════════════════ -->
+<main class="main">
+
+  <!-- ■ DASHBOARD ■ -->
+  <div id="pg-dashboard" class="page active">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-sub" id="dash-datetime">Loading...</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" onclick="nav('inventory')">📦 View Stock</button>
+        <button class="btn btn-gold" onclick="openModal('m-addpart')">＋ Add Part</button>
+      </div>
+    </div>
+
+    <div id="low-banner" class="alert alert-warn" style="display:none">
+      ⚠️ <strong id="low-count">0</strong> parts are low/out of stock —
+      <a onclick="nav('inventory');document.getElementById('stockFilter').value='low'">View inventory →</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card gold">
+        <div class="stat-bg-icon">📦</div>
+        <div class="stat-card-icon">📦</div>
+        <div class="stat-card-val gold" id="s-parts">0</div>
+        <div class="stat-card-label">Parts in Stock</div>
+        <div class="stat-card-trend" id="s-parts-t">0 categories</div>
+      </div>
+      <div class="stat-card em">
+        <div class="stat-bg-icon">💵</div>
+        <div class="stat-card-icon">💵</div>
+        <div class="stat-card-val em" id="s-today">KSh 0</div>
+        <div class="stat-card-label">Today's Revenue</div>
+        <div class="stat-card-trend" id="s-today-t">0 transactions</div>
+      </div>
+      <div class="stat-card sk">
+        <div class="stat-bg-icon">📅</div>
+        <div class="stat-card-icon">📅</div>
+        <div class="stat-card-val sk" id="s-month">KSh 0</div>
+        <div class="stat-card-label">Monthly Revenue</div>
+        <div class="stat-card-trend" id="s-month-t">0 transactions</div>
+      </div>
+      <div class="stat-card ro">
+        <div class="stat-bg-icon">⚠️</div>
+        <div class="stat-card-icon">⚠️</div>
+        <div class="stat-card-val ro" id="s-low">0</div>
+        <div class="stat-card-label">Low / Out of Stock</div>
+        <div class="stat-card-trend">Needs reorder</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><div class="panel-title-icon">🕐</div> Recent Sales</div>
+          <button class="btn btn-ghost btn-sm" onclick="nav('sales')">View All</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Receipt</th><th>Customer</th><th>Items</th><th>Amount</th><th>Method</th></tr></thead>
+            <tbody id="dash-sales"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><div class="panel-title-icon">🏆</div> Top Selling Parts</div>
+        </div>
+        <div class="panel-body" id="dash-top-parts">
+          <div class="empty"><div class="empty-icon">📊</div><div class="empty-msg">No sales data yet</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><div class="panel-title-icon">⚠️</div> Low Stock Alert</div>
+          <button class="btn btn-ghost btn-sm" onclick="nav('restock')">Order Stock</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th>Category</th><th>Stock</th><th>Reorder At</th><th>Status</th></tr></thead>
+            <tbody id="dash-lowstock"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><div class="panel-title-icon">📈</div> Stock Value</div>
+        </div>
+        <div class="panel-body" id="dash-stockval">
+          <div class="empty"><div class="empty-icon">💰</div><div class="empty-msg">Add parts to see stock value</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ POINT OF SALE ■ -->
+  <div id="pg-pos" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Point of Sale</div><div class="topbar-sub">Click parts to add to cart</div></div>
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="pos-search" placeholder="Search parts, codes, brands..." oninput="renderPOS()">
+        </div>
+      </div>
+    </div>
+    <div class="pos-layout">
+      <div>
+        <div class="chip-row" id="pos-chips"></div>
+        <div class="parts-grid" id="pos-grid"></div>
+      </div>
+      <div class="cart-panel">
+        <div class="cart-head">
+          <div class="cart-head-title">🛒 Cart</div>
+          <button class="btn btn-ghost btn-xs" onclick="clearCart()">Clear</button>
+        </div>
+        <div class="cart-body" id="cart-body">
+          <div class="empty" style="padding:24px"><div class="empty-icon" style="font-size:36px">🛒</div><div class="empty-msg">Cart is empty</div></div>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-line"><span>Items</span><span class="mono" id="cart-items-count">0</span></div>
+          <div class="cart-line"><span>Subtotal</span><span class="mono" id="cart-sub">KSh 0</span></div>
+          <div class="cart-line total"><span>TOTAL</span><span id="cart-total">KSh 0</span></div>
+
+          <div style="margin-bottom:12px">
+            <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px">Customer</div>
+            <input type="text" id="cust-name" placeholder="Name (optional)" style="width:100%;background:var(--navy3);border:1px solid var(--border2);border-radius:var(--r-sm);color:var(--text);font-family:var(--font-body);font-size:14px;padding:8px 12px;outline:none;margin-bottom:7px">
+            <input type="text" id="cust-phone" placeholder="Phone (optional)" style="width:100%;background:var(--navy3);border:1px solid var(--border2);border-radius:var(--r-sm);color:var(--text);font-family:var(--font-body);font-size:14px;padding:8px 12px;outline:none">
+          </div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Payment Method</div>
+          <div class="pay-methods" id="pay-methods">
+            <div class="pay-opt sel" data-m="Cash" onclick="selPay(this)">💵 Cash</div>
+            <div class="pay-opt" data-m="M-Pesa" onclick="selPay(this)">📱 M-Pesa</div>
+            <div class="pay-opt" data-m="Credit" onclick="selPay(this)">📋 Credit</div>
+            <div class="pay-opt" data-m="Card" onclick="selPay(this)">💳 Card</div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;padding:13px;font-size:15px;justify-content:center" onclick="completeSale()">
+            ✅ Complete Sale
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ INVENTORY / PARTS CATALOGUE ■ -->
+  <div id="pg-inventory" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Parts Catalogue</div><div class="topbar-sub" id="inv-sub">All parts</div></div>
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inv-search" placeholder="Search by name, code, brand..." oninput="renderInventory()">
+        </div>
+        <select id="catFilter" onchange="renderInventory()" style="background:var(--navy2);border:1px solid var(--border);color:var(--text2);border-radius:var(--r-sm);padding:9px 14px;font-size:13px;outline:none">
+          <option value="">All Categories</option>
+        </select>
+        <select id="stockFilter" onchange="renderInventory()" style="background:var(--navy2);border:1px solid var(--border);color:var(--text2);border-radius:var(--r-sm);padding:9px 14px;font-size:13px;outline:none">
+          <option value="">All Stock</option>
+          <option value="low">Low/Out Stock</option>
+          <option value="ok">In Stock</option>
+        </select>
+        <button class="btn btn-gold" onclick="openModal('m-addpart')">＋ Add Part</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><div class="panel-title-icon">🔩</div> All Parts</div>
+        <div style="font-size:12px;color:var(--text3)" id="inv-count-label"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Part Name</th><th>Category</th><th>Brand</th>
+              <th>Compatible</th><th>Buy (KSh)</th><th>Sell (KSh)</th>
+              <th>Margin</th><th>Stock</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ VEHICLE MODELS ■ -->
+  <div id="pg-vehicles" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Vehicle Models</div><div class="topbar-sub">Track compatible vehicle makes & models</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold" onclick="openModal('m-addvehicle')">＋ Add Model</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">🚗</div> Vehicle Models Directory</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Make</th><th>Model</th><th>Year Range</th><th>Engine</th><th>Parts Count</th><th>Notes</th><th>Actions</th></tr></thead>
+          <tbody id="vehicles-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ SUPPLIERS ■ -->
+  <div id="pg-suppliers" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Suppliers</div><div class="topbar-sub">Spare parts suppliers directory</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold" onclick="openModal('m-addsup')">＋ Add Supplier</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">🚛</div> Supplier Directory</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Supplier</th><th>Contact</th><th>Phone</th><th>Location</th><th>Speciality</th><th>Terms</th><th>Rating</th><th>Actions</th></tr></thead>
+          <tbody id="sup-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ PURCHASE ORDERS / RESTOCK ■ -->
+  <div id="pg-restock" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Purchase Orders</div><div class="topbar-sub">Record stock purchases and restocks</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold" onclick="openModal('m-restock')">＋ New Purchase Order</button>
+      </div>
+    </div>
+    <div id="restock-low-panel" style="margin-bottom:20px;display:none">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">⚠️</div> Parts Needing Reorder</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th>Code</th><th>Current Stock</th><th>Reorder Level</th><th>Suggested Supplier</th><th>Action</th></tr></thead>
+            <tbody id="reorder-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">📋</div> Purchase Order History</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Part</th><th>Supplier</th><th>Qty</th><th>Cost/Unit</th><th>Total</th><th>Ref #</th><th>Notes</th></tr></thead>
+          <tbody id="restock-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ SALES LEDGER ■ -->
+  <div id="pg-sales" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Sales Ledger</div><div class="topbar-sub">All completed transactions</div></div>
+      <div class="topbar-actions">
+        <input type="date" id="sales-date-f" onchange="renderSales()" style="background:var(--navy2);border:1px solid var(--border);color:var(--text2);border-radius:var(--r-sm);padding:9px 14px;font-size:13px;outline:none">
+        <select id="sales-method-f" onchange="renderSales()" style="background:var(--navy2);border:1px solid var(--border);color:var(--text2);border-radius:var(--r-sm);padding:9px 14px;font-size:13px;outline:none">
+          <option value="">All Methods</option>
+          <option>Cash</option><option>M-Pesa</option><option>Credit</option><option>Card</option>
+        </select>
+      </div>
+    </div>
+    <div class="stats-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:22px">
+      <div class="stat-card gold"><div class="stat-card-val gold" id="sl-rev">KSh 0</div><div class="stat-card-label">Total Revenue</div></div>
+      <div class="stat-card em"><div class="stat-card-val em" id="sl-profit">KSh 0</div><div class="stat-card-label">Total Profit</div></div>
+      <div class="stat-card sk"><div class="stat-card-val sk" id="sl-txns">0</div><div class="stat-card-label">Transactions</div></div>
+      <div class="stat-card ro"><div class="stat-card-val ro" id="sl-avg">KSh 0</div><div class="stat-card-label">Avg per Sale</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">💰</div> Transaction History</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Receipt</th><th>Date/Time</th><th>Customer</th><th>Items</th><th>Revenue</th><th>Profit</th><th>Method</th><th>Actions</th></tr></thead>
+          <tbody id="sales-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ REPORTS ■ -->
+  <div id="pg-reports" class="page">
+    <div class="topbar">
+      <div><div class="topbar-title">Reports & Analytics</div><div class="topbar-sub">Business performance insights</div></div>
+    </div>
+    <div class="rpt-kpi">
+      <div class="kpi-card">
+        <div class="kpi-label">All-Time Revenue</div>
+        <div class="kpi-val" style="color:var(--gold)" id="r-rev">KSh 0</div>
+        <div class="kpi-sub" id="r-rev-sub">0 total transactions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">All-Time Profit</div>
+        <div class="kpi-val" style="color:var(--emerald)" id="r-profit">KSh 0</div>
+        <div class="kpi-sub" id="r-margin">0% profit margin</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Inventory Value</div>
+        <div class="kpi-val" style="color:var(--sky)" id="r-invval">KSh 0</div>
+        <div class="kpi-sub" id="r-invval-sub">at cost price</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:20px">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">💳</div> Sales by Payment Method</div></div>
+        <div class="panel-body" id="r-by-method"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">🏆</div> Top 5 Parts by Revenue</div></div>
+        <div class="panel-body" id="r-top5"></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">📁</div> Revenue by Category</div></div>
+        <div class="panel-body" id="r-by-cat"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-title-icon">📅</div> Monthly Sales (Last 6 Months)</div></div>
+        <div class="panel-body">
+          <div class="bar-chart" id="r-monthly-chart"></div>
+          <div style="display:flex;justify-content:space-around;margin-top:6px" id="r-monthly-labels"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ════ MODALS ══════════════════════════════════════════ -->
+
+<!-- Add/Edit Part -->
+<div class="overlay" id="m-addpart">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="addpart-title">🔩 Add New Part</div>
+      <button class="modal-close" onclick="closeModal('m-addpart')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <input type="hidden" id="ep-id">
+      <div class="form-grid">
+        <div class="fg">
+          <label>Part Code *</label>
+          <input type="text" id="p-code" placeholder="e.g. ENG-001">
+        </div>
+        <div class="fg">
+          <label>Part Name *</label>
+          <input type="text" id="p-name" placeholder="e.g. Piston Ring Set">
+        </div>
+        <div class="fg">
+          <label>Category *</label>
+          <select id="p-cat">
+            <option value="">Select category</option>
+            <option>Engine Parts</option><option>Brake System</option>
+            <option>Electrical</option><option>Body & Frame</option>
+            <option>Suspension & Steering</option><option>Transmission</option>
+            <option>Fuel System</option><option>Cooling System</option>
+            <option>Exhaust</option><option>Filters</option>
+            <option>Lights & Signals</option><option>Tyres & Wheels</option>
+            <option>AC & Heating</option><option>Accessories</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Brand / Make</label>
+          <input type="text" id="p-brand" placeholder="e.g. Bosch, Denso, OEM">
+        </div>
+        <div class="fg">
+          <label>OEM / Part Number</label>
+          <input type="text" id="p-oem" placeholder="e.g. 12345-12345">
+        </div>
+        <div class="fg">
+          <label>Compatible Vehicles</label>
+          <input type="text" id="p-compat" placeholder="e.g. Toyota Corolla, Nissan Tiida">
+        </div>
+        <div class="fg">
+          <label>Supplier</label>
+          <select id="p-sup"><option value="">Select supplier</option></select>
+        </div>
+        <div class="fg">
+          <label>Location in Shop</label>
+          <input type="text" id="p-loc" placeholder="e.g. Shelf A3, Bin 12">
+        </div>
+        <div class="fg">
+          <label>Buy Price (KSh) *</label>
+          <div class="input-group">
+            <input type="number" id="p-buy" placeholder="0">
+            <div class="input-addon">KSh</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Sell Price (KSh) *</label>
+          <div class="input-group">
+            <input type="number" id="p-sell" placeholder="0" oninput="calcMargin()">
+            <div class="input-addon">KSh</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Stock Quantity *</label>
+          <input type="number" id="p-stock" placeholder="0">
+        </div>
+        <div class="fg">
+          <label>Reorder Level</label>
+          <input type="number" id="p-reorder" placeholder="5" value="5">
+        </div>
+        <div class="fg">
+          <label>Unit</label>
+          <select id="p-unit">
+            <option>Piece</option><option>Set</option><option>Pair</option>
+            <option>Litre</option><option>Kg</option><option>Box</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Calculated Margin</label>
+          <input type="text" id="p-margin-disp" placeholder="—" readonly style="color:var(--emerald);font-family:var(--font-mono)">
+        </div>
+        <div class="fg span2">
+          <label>Notes / Description</label>
+          <textarea id="p-notes" placeholder="Additional info, fitment notes, condition, etc."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-addpart')">Cancel</button>
+      <button class="btn btn-gold" onclick="savePart()">Save Part</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Vehicle Model -->
+<div class="overlay" id="m-addvehicle">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">🚗 Add Vehicle Model</div>
+      <button class="modal-close" onclick="closeModal('m-addvehicle')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <div class="form-grid">
+        <div class="fg"><label>Make *</label><input type="text" id="v-make" placeholder="e.g. Toyota, Nissan, BMW"></div>
+        <div class="fg"><label>Model *</label><input type="text" id="v-model" placeholder="e.g. Corolla, Tiida, 320i"></div>
+        <div class="fg"><label>Year From</label><input type="number" id="v-year-from" placeholder="e.g. 2010"></div>
+        <div class="fg"><label>Year To</label><input type="number" id="v-year-to" placeholder="e.g. 2018"></div>
+        <div class="fg"><label>Engine Code</label><input type="text" id="v-engine" placeholder="e.g. 1NZ-FE"></div>
+        <div class="fg"><label>Drive Type</label>
+          <select id="v-drive"><option>FWD</option><option>RWD</option><option>4WD</option><option>AWD</option></select>
+        </div>
+        <div class="fg span2"><label>Notes</label><textarea id="v-notes" placeholder="Common issues, market notes..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-addvehicle')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveVehicle()">Save Model</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Supplier -->
+<div class="overlay" id="m-addsup">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">🚛 Add Supplier</div>
+      <button class="modal-close" onclick="closeModal('m-addsup')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <div class="form-grid">
+        <div class="fg span2"><label>Supplier Name *</label><input type="text" id="s-name" placeholder="e.g. Kanini Auto Spares Ltd"></div>
+        <div class="fg"><label>Contact Person</label><input type="text" id="s-contact" placeholder="e.g. James Mwangi"></div>
+        <div class="fg"><label>Phone *</label><input type="text" id="s-phone" placeholder="0712345678"></div>
+        <div class="fg"><label>Email</label><input type="text" id="s-email" placeholder="supplier@example.com"></div>
+        <div class="fg"><label>Location</label><input type="text" id="s-loc" placeholder="e.g. River Road, Nairobi CBD"></div>
+        <div class="fg"><label>Speciality</label><input type="text" id="s-spec" placeholder="e.g. Japanese cars, Diesel engines"></div>
+        <div class="fg"><label>Payment Terms</label>
+          <select id="s-terms"><option>Cash on Delivery</option><option>Net 7</option><option>Net 14</option><option>Net 30</option><option>Net 60</option></select>
+        </div>
+        <div class="fg"><label>Rating</label>
+          <select id="s-rating"><option value="5">⭐⭐⭐⭐⭐ Excellent</option><option value="4">⭐⭐⭐⭐ Good</option><option value="3">⭐⭐⭐ Average</option><option value="2">⭐⭐ Below Average</option><option value="1">⭐ Poor</option></select>
+        </div>
+        <div class="fg span2"><label>Notes</label><textarea id="s-notes" placeholder="Credit terms, delivery lead time, reliability..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-addsup')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveSupplier()">Save Supplier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase Order / Restock -->
+<div class="overlay" id="m-restock">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">📦 New Purchase Order</div>
+      <button class="modal-close" onclick="closeModal('m-restock')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <div class="form-grid">
+        <div class="fg span2"><label>Part *</label><select id="r-part" onchange="autofillPO()"></select></div>
+        <div class="fg"><label>Supplier</label><select id="r-sup"></select></div>
+        <div class="fg"><label>Quantity *</label><input type="number" id="r-qty" placeholder="0"></div>
+        <div class="fg"><label>Cost per Unit (KSh) *</label><input type="number" id="r-cost" placeholder="0" oninput="calcPOTotal()"></div>
+        <div class="fg"><label>Total Cost (auto)</label><input type="text" id="r-total" placeholder="KSh 0" readonly style="color:var(--emerald);font-family:var(--font-mono)"></div>
+        <div class="fg"><label>Date</label><input type="date" id="r-date"></div>
+        <div class="fg"><label>Invoice / Ref #</label><input type="text" id="r-ref" placeholder="e.g. INV-2024-001"></div>
+        <div class="fg span2"><label>Notes</label><textarea id="r-notes" placeholder="Delivery notes, batch number, condition..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-restock')">Cancel</button>
+      <button class="btn btn-gold" onclick="savePO()">Record Purchase</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="overlay" id="m-receipt">
+  <div class="modal" style="width:420px">
+    <div class="modal-hd">
+      <div class="modal-title">🧾 Sale Receipt</div>
+      <button class="modal-close" onclick="closeModal('m-receipt')">✕</button>
+    </div>
+    <div class="modal-bd" id="receipt-bd"></div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-receipt')">Close</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-wrap"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DATA LAYER
+// ══════════════════════════════════════════════════════
+let DB = {
+  parts:     JSON.parse(localStorage.getItem('ap_parts')     || '[]'),
+  suppliers: JSON.parse(localStorage.getItem('ap_suppliers') || '[]'),
+  vehicles:  JSON.parse(localStorage.getItem('ap_vehicles')  || '[]'),
+  sales:     JSON.parse(localStorage.getItem('ap_sales')     || '[]'),
+  po:        JSON.parse(localStorage.getItem('ap_po')        || '[]'),
+};
+function dbSave(key) { localStorage.setItem('ap_'+key, JSON.stringify(DB[key])); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).substr(2,5); }
+
+// ══════════════════════════════════════════════════════
+// SEED DATA
+// ══════════════════════════════════════════════════════
+function seedData(){
+  if(DB.parts.length) return;
+  DB.suppliers = [
+    {id:'s1',name:'Kamau Auto Spares',contact:'Peter Kamau',phone:'0722100200',email:'kamau@spares.co.ke',loc:'River Road, Nairobi CBD',spec:'Toyota & Nissan',terms:'Cash on Delivery',rating:5,notes:'Very reliable, quick delivery'},
+    {id:'s2',name:'Eastleigh Motor Parts',contact:'Hassan Omar',phone:'0711200300',email:'',loc:'Eastleigh, 1st St',spec:'Asian cars, Diesel',terms:'Net 7',rating:4,notes:'Good prices on filters'},
+    {id:'s3',name:'Apex Automotive Kenya',contact:'Grace Njeri',phone:'0733300400',email:'apex@auto.co.ke',loc:'Industrial Area, Nairobi',spec:'European & American',terms:'Net 30',rating:4,notes:'Bosch & Denso dealer'},
+    {id:'s4',name:'Gikomba Auto Hub',contact:'Samuel Otieno',phone:'0700400500',email:'',loc:'Gikomba Market',spec:'Budget & Used parts',terms:'Cash on Delivery',rating:3,notes:'Good for budget parts'},
+  ];
+  DB.vehicles = [
+    {id:'v1',make:'Toyota',model:'Corolla',yfrom:2003,yto:2019,engine:'1ZZ-FE / 2ZR-FE',drive:'FWD',notes:'Best seller in Kenya'},
+    {id:'v2',make:'Toyota',model:'Hilux',yfrom:2005,yto:2020,engine:'1KD-FTV / 2KD-FTV',drive:'4WD',notes:'Very popular 4x4'},
+    {id:'v3',make:'Nissan',model:'Tiida',yfrom:2004,yto:2012,engine:'HR16DE',drive:'FWD',notes:'Compact, popular in cities'},
+    {id:'v4',make:'Toyota',model:'Premio',yfrom:2001,yto:2007,engine:'1NZ-FE / 2AZ-FE',drive:'FWD',notes:'Popular saloon'},
+    {id:'v5',make:'Subaru',model:'Forester',yfrom:2008,yto:2018,engine:'EJ205 / FB20',drive:'AWD',notes:'Very common in Nairobi'},
+    {id:'v6',make:'Mazda',model:'Demio',yfrom:2003,yto:2014,engine:'ZJ-VE / ZY-VE',drive:'FWD',notes:'Common city car'},
+    {id:'v7',make:'Mitsubishi',model:'Pajero',yfrom:2000,yto:2015,engine:'6G72 / 4M41',drive:'4WD',notes:'Popular SUV'},
+    {id:'v8',make:'Volkswagen',model:'Passat',yfrom:2005,yto:2015,engine:'1.8T / 2.0 TDI',drive:'FWD',notes:'European segment'},
+  ];
+  DB.parts = [
+    {id:'p1',code:'ENG-001',name:'Piston Ring Set',cat:'Engine Parts',brand:'NPR Japan',oem:'13011-66010',compat:'Toyota Corolla 1ZZ',sup:'s1',loc:'Shelf A1',buy:1800,sell:3200,stock:12,reorder:4,unit:'Set',notes:'NPR brand recommended'},
+    {id:'p2',code:'ENG-002',name:'Spark Plug (NGK)',cat:'Engine Parts',brand:'NGK',oem:'BKR5EGP',compat:'Toyota, Nissan, Mazda',sup:'s3',loc:'Shelf A2',buy:280,sell:550,stock:60,reorder:15,unit:'Piece',notes:''},
+    {id:'p3',code:'ENG-003',name:'Timing Belt Kit',cat:'Engine Parts',brand:'Gates',oem:'K015473XS',compat:'Toyota Corolla 1ZZ',sup:'s3',loc:'Shelf A3',buy:3500,sell:6500,stock:5,reorder:3,unit:'Set',notes:'Include tensioner'},
+    {id:'p4',code:'ENG-004',name:'Engine Oil Filter',cat:'Filters',brand:'Bosch',oem:'0451103316',compat:'Universal (Toyota/Nissan)',sup:'s2',loc:'Shelf D1',buy:180,sell:380,stock:80,reorder:20,unit:'Piece',notes:''},
+    {id:'p5',code:'BRK-001',name:'Brake Pads (Front)',cat:'Brake System',brand:'Brembo',oem:'P83088',compat:'Toyota Corolla 2003–2019',sup:'s3',loc:'Shelf B1',buy:1200,sell:2400,stock:18,reorder:6,unit:'Set',notes:'4-piece set, includes shims'},
+    {id:'p6',code:'BRK-002',name:'Brake Disc (Front)',cat:'Brake System',brand:'ATE',oem:'24.0109-0197',compat:'Toyota Corolla',sup:'s3',loc:'Shelf B2',buy:2200,sell:4500,stock:6,reorder:3,unit:'Piece',notes:'Sold per piece'},
+    {id:'p7',code:'BRK-003',name:'Brake Master Cylinder',cat:'Brake System',brand:'TRW',oem:'PML494',compat:'Nissan Tiida / Sunny',sup:'s1',loc:'Shelf B4',buy:3800,sell:7200,stock:2,reorder:3,unit:'Piece',notes:''},
+    {id:'p8',code:'ELC-001',name:'Alternator 12V 90A',cat:'Electrical',brand:'Denso',oem:'100211-6830',compat:'Toyota Corolla 2003–2013',sup:'s1',loc:'Shelf C1',buy:6500,sell:12000,stock:3,reorder:2,unit:'Piece',notes:'Remanufactured'},
+    {id:'p9',code:'ELC-002',name:'Car Battery 55Ah (MF)',cat:'Electrical',brand:'Exide',oem:'NS60',compat:'Universal — most sedans',sup:'s2',loc:'Battery Bay',buy:6800,sell:9500,stock:10,reorder:3,unit:'Piece',notes:'MF = Maintenance Free'},
+    {id:'p10',code:'ELC-003',name:'Ignition Coil Pack',cat:'Electrical',brand:'Denso',oem:'099700-0570',compat:'Toyota 1ZZ / 2ZR',sup:'s3',loc:'Shelf C2',buy:1400,sell:2800,stock:8,reorder:4,unit:'Piece',notes:''},
+    {id:'p11',code:'SUS-001',name:'Shock Absorber (Front)',cat:'Suspension & Steering',brand:'KYB',oem:'3348048',compat:'Toyota Corolla AE110',sup:'s1',loc:'Shelf E1',buy:3200,sell:6200,stock:4,reorder:3,unit:'Piece',notes:'KYB Excel-G series'},
+    {id:'p12',code:'SUS-002',name:'Tie Rod End (Outer)',cat:'Suspension & Steering',brand:'Moog',oem:'ES801411',compat:'Nissan Tiida / Almera',sup:'s3',loc:'Shelf E3',buy:850,sell:1800,stock:14,reorder:5,unit:'Piece',notes:''},
+    {id:'p13',code:'FLT-001',name:'Air Filter',cat:'Filters',brand:'K&N',oem:'33-2031-2',compat:'Toyota, Nissan universal',sup:'s2',loc:'Shelf D2',buy:350,sell:750,stock:35,reorder:10,unit:'Piece',notes:''},
+    {id:'p14',code:'FLT-002',name:'Fuel Filter',cat:'Filters',brand:'Bosch',oem:'0450915006',compat:'Toyota Corolla / Hilux',sup:'s2',loc:'Shelf D3',buy:280,sell:600,stock:22,reorder:8,unit:'Piece',notes:''},
+    {id:'p15',code:'TRN-001',name:'Clutch Kit (3-piece)',cat:'Transmission',brand:'Sachs',oem:'3000951690',compat:'Toyota Corolla 1.8',sup:'s3',loc:'Shelf F1',buy:8500,sell:15500,stock:3,reorder:2,unit:'Set',notes:'Includes disc, pressure plate, bearing'},
+    {id:'p16',code:'TYR-001',name:'Tyre 185/65R15',cat:'Tyres & Wheels',brand:'Bridgestone',oem:'B650A',compat:'Universal 15" rims',sup:'s4',loc:'Tyre Bay',buy:4200,sell:6500,stock:8,reorder:4,unit:'Piece',notes:''},
+    {id:'p17',code:'COO-001',name:'Radiator Coolant 1L',cat:'Cooling System',brand:'Toyota Genuine',oem:'08889-80014',compat:'All Toyota models',sup:'s1',loc:'Shelf G1',buy:350,sell:700,stock:40,reorder:12,unit:'Litre',notes:'Blue coolant, dilute 50/50'},
+    {id:'p18',code:'COO-002',name:'Water Pump',cat:'Cooling System',brand:'Gates',oem:'WP0025',compat:'Toyota 1ZZ / 2ZR',sup:'s3',loc:'Shelf G2',buy:2200,sell:4200,stock:0,reorder:3,unit:'Piece',notes:'Replace with timing belt'},
+    {id:'p19',code:'EXH-001',name:'Oxygen Sensor (Upstream)',cat:'Exhaust',brand:'Bosch',oem:'0258006584',compat:'Toyota Corolla 2001–2012',sup:'s3',loc:'Shelf H1',buy:1800,sell:3800,stock:5,reorder:3,unit:'Piece',notes:''},
+    {id:'p20',code:'ACC-001',name:'Engine Oil 5W-30 (4L)',cat:'Accessories',brand:'Castrol GTX',oem:'—',compat:'Universal',sup:'s2',loc:'Oil Rack',buy:1600,sell:2800,stock:24,reorder:8,unit:'Box',notes:'4L bottle'},
+  ];
+  dbSave('parts'); dbSave('suppliers'); dbSave('vehicles');
+}
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+function nav(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{ if(n.getAttribute('onclick')==="nav('"+id+"')") n.classList.add('active'); });
+  const renderers = {dashboard:renderDashboard,pos:()=>{renderPOS();renderPOSChips()},inventory:renderInventory,vehicles:renderVehicles,suppliers:renderSuppliers,restock:renderRestock,sales:renderSales,reports:renderReports};
+  if(renderers[id]) renderers[id]();
+}
+
+// ══════════════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════════════
+function openModal(id){
+  if(id==='m-addpart'){ populateSupDropdown('p-sup'); }
+  if(id==='m-restock'){ populatePODropdowns(); document.getElementById('r-date').value=todayStr(); }
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); }));
+
+// ══════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════
+function toast(msg,type='success'){
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className='toast '+type;
+  const icons={success:'✅',error:'❌',warn:'⚠️'};
+  t.innerHTML=(icons[type]||'ℹ️')+' '+msg;
+  wrap.appendChild(t);
+  requestAnimationFrame(()=>{ t.classList.add('show'); });
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); },3000);
+}
+
+// ══════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════
+const fmt = n => 'KSh '+Number(n||0).toLocaleString('en-KE');
+const todayStr = () => new Date().toISOString().split('T')[0];
+const isToday = dt => (dt||'').startsWith(todayStr());
+const thisMonth = dt => (dt||'').startsWith(new Date().toISOString().substr(0,7));
+const dtFmt = dt => new Date(dt).toLocaleString('en-KE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+
+function stockBadge(p){
+  if(p.stock===0) return '<span class="badge badge-ro">Out of Stock</span>';
+  if(p.stock<=p.reorder) return '<span class="badge badge-am">Low Stock</span>';
+  return '<span class="badge badge-em">In Stock</span>';
+}
+function stockIndicator(p){
+  const col = p.stock===0?'var(--rose)':p.stock<=p.reorder?'var(--amber)':'var(--emerald)';
+  return `<span class="stock-indicator"><span class="stock-dot" style="background:${col}"></span>${p.stock} ${p.unit||'pcs'}</span>`;
+}
+
+// ══════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════
+function renderDashboard(){
+  document.getElementById('dash-datetime').textContent = new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  const cats=[...new Set(DB.parts.map(p=>p.cat))];
+  document.getElementById('s-parts').textContent=DB.parts.length;
+  document.getElementById('s-parts-t').textContent=cats.length+' categories · '+DB.parts.filter(p=>p.stock>0).length+' in stock';
+
+  const todaySales=DB.sales.filter(s=>isToday(s.date));
+  const todayRev=todaySales.reduce((a,s)=>a+s.total,0);
+  document.getElementById('s-today').textContent=fmt(todayRev);
+  document.getElementById('s-today-t').textContent=todaySales.length+' transactions';
+
+  const mSales=DB.sales.filter(s=>thisMonth(s.date));
+  document.getElementById('s-month').textContent=fmt(mSales.reduce((a,s)=>a+s.total,0));
+  document.getElementById('s-month-t').textContent=mSales.length+' transactions';
+
+  const lowCount=DB.parts.filter(p=>p.stock<=p.reorder).length;
+  document.getElementById('s-low').textContent=lowCount;
+  if(lowCount){ document.getElementById('low-banner').style.display='flex'; document.getElementById('low-count').textContent=lowCount; document.getElementById('low-badge').style.display=''; }
+
+  // Recent sales
+  const recent=[...DB.sales].reverse().slice(0,8);
+  document.getElementById('dash-sales').innerHTML = recent.length
+    ? recent.map(s=>`<tr><td><span class="part-code">${s.receipt}</span></td><td>${s.customer||'Walk-in'}</td><td>${s.items.length}</td><td class="price-val">${fmt(s.total)}</td><td>${payBadge(s.method)}</td></tr>`).join('')
+    : '<tr><td colspan="5"><div class="empty"><div class="empty-icon">📭</div><div class="empty-msg">No sales yet. Complete a sale to see it here.</div></div></td></tr>';
+
+  // Top parts
+  const pMap={};
+  DB.sales.forEach(s=>s.items.forEach(i=>{ pMap[i.name]=(pMap[i.name]||0)+i.price*i.qty; }));
+  const top=Object.entries(pMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxV=top[0]?.[1]||1;
+  document.getElementById('dash-top-parts').innerHTML = top.length
+    ? top.map(([n,v])=>`<div class="progress-row"><div class="progress-head"><span class="label">${n}</span><span class="val">${fmt(v)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${(v/maxV*100).toFixed(0)}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div></div>`).join('')
+    : '<div class="empty"><div class="empty-icon">🏆</div><div class="empty-msg">No sales data yet</div></div>';
+
+  // Low stock
+  const low=DB.parts.filter(p=>p.stock<=p.reorder).slice(0,6);
+  document.getElementById('dash-lowstock').innerHTML = low.length
+    ? low.map(p=>`<tr><td><strong>${p.name}</strong><br><span class="part-code">${p.code}</span></td><td><span class="badge badge-gold">${p.cat}</span></td><td>${stockIndicator(p)}</td><td><span class="mono" style="color:var(--text3)">${p.reorder}</span></td><td>${stockBadge(p)}</td></tr>`).join('')
+    : '<tr><td colspan="5"><div class="empty"><div class="empty-icon">✅</div><div class="empty-msg">All parts are well stocked!</div></div></td></tr>';
+
+  // Stock value by category
+  const catVal={};
+  DB.parts.forEach(p=>{ catVal[p.cat]=(catVal[p.cat]||0)+p.buy*p.stock; });
+  const sortedCat=Object.entries(catVal).sort((a,b)=>b[1]-a[1]);
+  const maxCV=sortedCat[0]?.[1]||1;
+  const totalVal=sortedCat.reduce((a,[,v])=>a+v,0);
+  document.getElementById('dash-stockval').innerHTML = sortedCat.length
+    ? `<div style="margin-bottom:14px"><span style="font-family:var(--font-mono);font-size:22px;color:var(--sky)">${fmt(totalVal)}</span><br><span style="font-size:12px;color:var(--text3)">Total inventory value at cost</span></div>`
+      + sortedCat.slice(0,5).map(([c,v])=>`<div class="progress-row"><div class="progress-head"><span class="label">${c}</span><span class="val">${fmt(v)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${(v/maxCV*100).toFixed(0)}%;background:linear-gradient(90deg,var(--sky),#60c8f8)"></div></div></div>`).join('')
+    : '<div class="empty"><div class="empty-icon">💰</div><div class="empty-msg">Add parts to see stock value</div></div>';
+}
+
+function payBadge(m){
+  const map={Cash:'badge-em','M-Pesa':'badge-sk',Credit:'badge-ro',Card:'badge-gold'};
+  return `<span class="badge ${map[m]||'badge-gray'}">${m}</span>`;
+}
+
+// ══════════════════════════════════════════════════════
+// INVENTORY
+// ══════════════════════════════════════════════════════
+function renderInventory(){
+  const search=(document.getElementById('inv-search')?.value||'').toLowerCase();
+  const catF=document.getElementById('catFilter')?.value||'';
+  const stockF=document.getElementById('stockFilter')?.value||'';
+
+  const catSel=document.getElementById('catFilter');
+  if(catSel&&catSel.options.length<=1){
+    [...new Set(DB.parts.map(p=>p.cat))].sort().forEach(c=>{ const o=document.createElement('option');o.value=c;o.textContent=c;catSel.appendChild(o); });
+  }
+
+  let rows=DB.parts.filter(p=>{
+    const s=!search||[p.name,p.code,p.brand,p.compat,p.oem].join(' ').toLowerCase().includes(search);
+    const c=!catF||p.cat===catF;
+    const k=!stockF||(stockF==='low'&&p.stock<=p.reorder)||(stockF==='ok'&&p.stock>p.reorder);
+    return s&&c&&k;
+  });
+
+  document.getElementById('inv-sub').textContent=`${DB.parts.length} total · ${rows.length} shown`;
+  document.getElementById('inv-count-label').textContent=rows.length+' results';
+
+  const tbody=document.getElementById('inv-tbody');
+  if(!rows.length){ tbody.innerHTML=`<tr><td colspan="11"><div class="empty"><div class="empty-icon">🔍</div><div class="empty-msg">No parts match your filters</div></div></td></tr>`; return; }
+
+  tbody.innerHTML=rows.map(p=>{
+    const margin=p.buy>0?((p.sell-p.buy)/p.sell*100).toFixed(0):0;
+    const sup=DB.suppliers.find(s=>s.id===p.sup);
+    return `<tr>
+      <td><span class="part-code">${p.code}</span></td>
+      <td><strong>${p.name}</strong>${p.oem?`<br><span style="font-size:11px;color:var(--text3)">${p.oem}</span>`:''}</td>
+      <td><span class="badge badge-gold">${p.cat}</span></td>
+      <td>${p.brand||'—'}</td>
+      <td style="font-size:12px;color:var(--text2);max-width:150px">${p.compat||'—'}</td>
+      <td class="mono" style="color:var(--text2)">${p.buy.toLocaleString()}</td>
+      <td class="price-val">${p.sell.toLocaleString()}</td>
+      <td><span style="color:var(--emerald);font-family:var(--font-mono);font-size:12px">+${margin}%</span></td>
+      <td>${stockIndicator(p)}</td>
+      <td>${stockBadge(p)}</td>
+      <td><div class="action-cell">
+        <button class="btn btn-ghost btn-xs" onclick="editPart('${p.id}')">Edit</button>
+        <button class="btn btn-rose btn-xs" onclick="deletePart('${p.id}')">Del</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// ADD / EDIT PART
+// ══════════════════════════════════════════════════════
+function calcMargin(){
+  const buy=parseFloat(document.getElementById('p-buy')?.value)||0;
+  const sell=parseFloat(document.getElementById('p-sell')?.value)||0;
+  const m=sell>0?((sell-buy)/sell*100).toFixed(1):0;
+  const el=document.getElementById('p-margin-disp');
+  if(el) el.value=sell>0?`${m}% (Profit: KSh ${(sell-buy).toLocaleString()})`:'—';
+}
+
+function populateSupDropdown(targetId){
+  const el=document.getElementById(targetId);
+  if(!el) return;
+  el.innerHTML='<option value="">Select supplier</option>';
+  DB.suppliers.forEach(s=>{ const o=document.createElement('option');o.value=s.id;o.textContent=s.name;el.appendChild(o); });
+}
+
+function savePart(){
+  const id=document.getElementById('ep-id')?.value;
+  const code=document.getElementById('p-code').value.trim();
+  const name=document.getElementById('p-name').value.trim();
+  const cat=document.getElementById('p-cat').value;
+  const buy=parseFloat(document.getElementById('p-buy').value)||0;
+  const sell=parseFloat(document.getElementById('p-sell').value)||0;
+  const stock=parseInt(document.getElementById('p-stock').value)||0;
+  if(!code||!name||!cat||!sell){ toast('Fill all required fields','error'); return; }
+  const obj={
+    code,name,cat,
+    brand:document.getElementById('p-brand').value.trim(),
+    oem:document.getElementById('p-oem').value.trim(),
+    compat:document.getElementById('p-compat').value.trim(),
+    sup:document.getElementById('p-sup').value,
+    loc:document.getElementById('p-loc').value.trim(),
+    buy,sell,stock,
+    reorder:parseInt(document.getElementById('p-reorder').value)||5,
+    unit:document.getElementById('p-unit').value,
+    notes:document.getElementById('p-notes').value.trim(),
+  };
+  if(id){
+    const idx=DB.parts.findIndex(p=>p.id===id);
+    if(idx>=0){ DB.parts[idx]={...DB.parts[idx],...obj}; toast('Part updated!'); }
+  } else {
+    DB.parts.push({id:uid(),...obj});
+    toast('Part added to catalogue!');
+  }
+  dbSave('parts'); closeModal('m-addpart'); clearPartForm(); renderInventory();
+}
+
+function clearPartForm(){
+  ['ep-id','p-code','p-name','p-brand','p-oem','p-compat','p-loc','p-buy','p-sell','p-stock','p-notes','p-margin-disp'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('p-cat').value='';
+  document.getElementById('p-reorder').value='5';
+  document.getElementById('p-unit').value='Piece';
+  document.getElementById('addpart-title').textContent='🔩 Add New Part';
+}
+
+function editPart(id){
+  const p=DB.parts.find(x=>x.id===id);
+  if(!p) return;
+  populateSupDropdown('p-sup');
+  document.getElementById('ep-id').value=id;
+  document.getElementById('p-code').value=p.code;
+  document.getElementById('p-name').value=p.name;
+  document.getElementById('p-cat').value=p.cat;
+  document.getElementById('p-brand').value=p.brand||'';
+  document.getElementById('p-oem').value=p.oem||'';
+  document.getElementById('p-compat').value=p.compat||'';
+  document.getElementById('p-sup').value=p.sup||'';
+  document.getElementById('p-loc').value=p.loc||'';
+  document.getElementById('p-buy').value=p.buy;
+  document.getElementById('p-sell').value=p.sell;
+  document.getElementById('p-stock').value=p.stock;
+  document.getElementById('p-reorder').value=p.reorder;
+  document.getElementById('p-unit').value=p.unit||'Piece';
+  document.getElementById('p-notes').value=p.notes||'';
+  document.getElementById('addpart-title').textContent='✏️ Edit Part';
+  calcMargin();
+  openModal('m-addpart');
+}
+
+function deletePart(id){
+  if(!confirm('Delete this part? This cannot be undone.')) return;
+  DB.parts=DB.parts.filter(p=>p.id!==id);
+  dbSave('parts'); renderInventory(); toast('Part deleted','warn');
+}
+
+// ══════════════════════════════════════════════════════
+// VEHICLES
+// ══════════════════════════════════════════════════════
+function renderVehicles(){
+  const tbody=document.getElementById('vehicles-tbody');
+  if(!DB.vehicles.length){ tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">🚗</div><div class="empty-msg">No vehicles added yet</div></div></td></tr>`; return; }
+  tbody.innerHTML=DB.vehicles.map(v=>{
+    const partsCount=DB.parts.filter(p=>(p.compat||'').toLowerCase().includes(v.make.toLowerCase())||((p.compat||'').toLowerCase().includes(v.model.toLowerCase()))).length;
+    return `<tr>
+      <td><span class="badge badge-sk">${v.make}</span></td>
+      <td><strong>${v.model}</strong></td>
+      <td class="mono">${v.yfrom||'—'} – ${v.yto||'Present'}</td>
+      <td class="mono" style="color:var(--text2)">${v.engine||'—'}</td>
+      <td>${v.drive?`<span class="badge badge-gold">${v.drive}</span>`:'—'}</td>
+      <td><span class="mono" style="color:var(--sky)">${partsCount}</span></td>
+      <td>${v.notes||'—'}</td>
+      <td><button class="btn btn-rose btn-xs" onclick="deleteVehicle('${v.id}')">Del</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function saveVehicle(){
+  const make=document.getElementById('v-make').value.trim();
+  const model=document.getElementById('v-model').value.trim();
+  if(!make||!model){ toast('Make and model required','error'); return; }
+  DB.vehicles.push({ id:uid(), make, model, yfrom:parseInt(document.getElementById('v-year-from').value)||null, yto:parseInt(document.getElementById('v-year-to').value)||null, engine:document.getElementById('v-engine').value.trim(), drive:document.getElementById('v-drive').value, notes:document.getElementById('v-notes').value.trim() });
+  dbSave('vehicles'); closeModal('m-addvehicle'); renderVehicles();
+  ['v-make','v-model','v-year-from','v-year-to','v-engine','v-notes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  toast('Vehicle model added!');
+}
+
+function deleteVehicle(id){ if(!confirm('Delete?')) return; DB.vehicles=DB.vehicles.filter(v=>v.id!==id); dbSave('vehicles'); renderVehicles(); }
+
+// ══════════════════════════════════════════════════════
+// SUPPLIERS
+// ══════════════════════════════════════════════════════
+function renderSuppliers(){
+  const tbody=document.getElementById('sup-tbody');
+  if(!DB.suppliers.length){ tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">🚛</div><div class="empty-msg">No suppliers added yet</div></div></td></tr>`; return; }
+  const stars=n=>'⭐'.repeat(n||0);
+  tbody.innerHTML=DB.suppliers.map(s=>`<tr>
+    <td><strong>${s.name}</strong>${s.email?`<br><span style="font-size:11px;color:var(--text3)">${s.email}</span>`:''}</td>
+    <td>${s.contact||'—'}</td>
+    <td><a href="tel:${s.phone}" style="color:var(--gold);text-decoration:none">📞 ${s.phone}</a></td>
+    <td>${s.loc||'—'}</td>
+    <td><span class="badge badge-sky">${s.spec||'General'}</span></td>
+    <td><span class="mono" style="font-size:12px;color:var(--text2)">${s.terms||'—'}</span></td>
+    <td>${stars(s.rating)}</td>
+    <td><button class="btn btn-rose btn-xs" onclick="deleteSupplier('${s.id}')">Del</button></td>
+  </tr>`).join('');
+}
+
+function saveSupplier(){
+  const name=document.getElementById('s-name').value.trim();
+  const phone=document.getElementById('s-phone').value.trim();
+  if(!name||!phone){ toast('Name and phone are required','error'); return; }
+  DB.suppliers.push({ id:uid(), name, contact:document.getElementById('s-contact').value.trim(), phone, email:document.getElementById('s-email').value.trim(), loc:document.getElementById('s-loc').value.trim(), spec:document.getElementById('s-spec').value.trim(), terms:document.getElementById('s-terms').value, rating:parseInt(document.getElementById('s-rating').value)||5, notes:document.getElementById('s-notes').value.trim() });
+  dbSave('suppliers'); closeModal('m-addsup'); renderSuppliers();
+  ['s-name','s-contact','s-phone','s-email','s-loc','s-spec','s-notes'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  toast('Supplier added!');
+}
+
+function deleteSupplier(id){ if(!confirm('Delete supplier?')) return; DB.suppliers=DB.suppliers.filter(s=>s.id!==id); dbSave('suppliers'); renderSuppliers(); }
+
+// ══════════════════════════════════════════════════════
+// PURCHASE ORDERS / RESTOCK
+// ══════════════════════════════════════════════════════
+function populatePODropdowns(){
+  const pSel=document.getElementById('r-part');
+  pSel.innerHTML='<option value="">Select part</option>';
+  DB.parts.forEach(p=>{ const o=document.createElement('option');o.value=p.id;o.textContent=`${p.name} (${p.code}) — Stock: ${p.stock}`; pSel.appendChild(o); });
+  const sSel=document.getElementById('r-sup');
+  sSel.innerHTML='<option value="">Select supplier</option>';
+  DB.suppliers.forEach(s=>{ const o=document.createElement('option');o.value=s.id;o.textContent=s.name; sSel.appendChild(o); });
+}
+
+function autofillPO(){
+  const pid=document.getElementById('r-part').value;
+  const p=DB.parts.find(x=>x.id===pid);
+  if(!p) return;
+  document.getElementById('r-cost').value=p.buy;
+  if(p.sup) document.getElementById('r-sup').value=p.sup;
+  calcPOTotal();
+}
+
+function calcPOTotal(){
+  const qty=parseInt(document.getElementById('r-qty').value)||0;
+  const cost=parseFloat(document.getElementById('r-cost').value)||0;
+  document.getElementById('r-total').value=qty&&cost?fmt(qty*cost):'KSh 0';
+}
+
+function savePO(){
+  const partId=document.getElementById('r-part').value;
+  const qty=parseInt(document.getElementById('r-qty').value)||0;
+  const cost=parseFloat(document.getElementById('r-cost').value)||0;
+  if(!partId||!qty||!cost){ toast('Part, quantity and cost are required','error'); return; }
+  const idx=DB.parts.findIndex(p=>p.id===partId);
+  if(idx>=0){ DB.parts[idx].stock+=qty; DB.parts[idx].buy=cost; dbSave('parts'); }
+  DB.po.push({ id:uid(), partId, supId:document.getElementById('r-sup').value, qty, cost, date:document.getElementById('r-date').value||todayStr(), ref:document.getElementById('r-ref').value.trim(), notes:document.getElementById('r-notes').value.trim() });
+  dbSave('po'); closeModal('m-restock'); renderRestock();
+  toast('Purchase order recorded! Stock updated.');
+}
+
+function renderRestock(){
+  const lowParts=DB.parts.filter(p=>p.stock<=p.reorder);
+  const panel=document.getElementById('restock-low-panel');
+  panel.style.display=lowParts.length?'block':'none';
+  if(lowParts.length){
+    const sup=p=>DB.suppliers.find(s=>s.id===p.sup);
+    document.getElementById('reorder-tbody').innerHTML=lowParts.map(p=>`<tr>
+      <td><strong>${p.name}</strong></td><td class="part-code">${p.code}</td>
+      <td>${stockIndicator(p)}</td><td class="mono" style="color:var(--text3)">${p.reorder}</td>
+      <td>${sup(p)?`<span class="badge badge-sk">${sup(p).name}</span>`:'<span style="color:var(--text3)">—</span>'}</td>
+      <td><button class="btn btn-gold btn-xs" onclick="quickPO('${p.id}')">Order</button></td>
+    </tr>`).join('');
+  }
+
+  const tbody=document.getElementById('restock-tbody');
+  const logs=[...DB.po].reverse();
+  if(!logs.length){ tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">📦</div><div class="empty-msg">No purchase orders yet</div></div></td></tr>`; return; }
+  tbody.innerHTML=logs.map(r=>{
+    const p=DB.parts.find(x=>x.id===r.partId);
+    const s=DB.suppliers.find(x=>x.id===r.supId);
+    return `<tr>
+      <td class="mono" style="font-size:12px;color:var(--text2)">${r.date}</td>
+      <td>${p?`<strong>${p.name}</strong><br><span class="part-code">${p.code}</span>`:r.partId}</td>
+      <td>${s?`<span class="badge badge-sk">${s.name}</span>`:'—'}</td>
+      <td><span class="mono" style="color:var(--emerald)">+${r.qty}</span></td>
+      <td class="price-val">${fmt(r.cost)}</td>
+      <td class="price-val">${fmt(r.qty*r.cost)}</td>
+      <td class="part-code">${r.ref||'—'}</td>
+      <td style="font-size:12px;color:var(--text3)">${r.notes||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function quickPO(partId){
+  openModal('m-restock');
+  setTimeout(()=>{ populatePODropdowns(); document.getElementById('r-part').value=partId; autofillPO(); },100);
+}
+
+// ══════════════════════════════════════════════════════
+// POS
+// ══════════════════════════════════════════════════════
+let cart=[], activeCat='', payMethod='Cash';
+
+function renderPOSChips(){
+  const cats=['All',...new Set(DB.parts.map(p=>p.cat)).values()].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
+  document.getElementById('pos-chips').innerHTML=cats.map(c=>`<div class="chip ${(activeCat===c||(activeCat===''&&c==='All'))?'active':''}" onclick="setCat('${c}')">${c}</div>`).join('');
+}
+
+function setCat(c){ activeCat=c==='All'?'':c; renderPOS(); renderPOSChips(); }
+
+function renderPOS(){
+  const q=(document.getElementById('pos-search')?.value||'').toLowerCase();
+  const filtered=DB.parts.filter(p=>{
+    const mc=!activeCat||p.cat===activeCat;
+    const mq=!q||[p.name,p.code,p.brand,p.compat].join(' ').toLowerCase().includes(q);
+    return mc&&mq;
+  });
+  const oos=c=>(c.stock===0)?'oos':'';
+  const pb=p=>p.stock===0?`<span class="pt-stock-badge badge-ro">OUT</span>`:p.stock<=p.reorder?`<span class="pt-stock-badge badge-am" style="color:var(--amber)">${p.stock}</span>`:`<span class="pt-stock-badge badge-em">${p.stock}</span>`;
+  document.getElementById('pos-grid').innerHTML=filtered.map(p=>`
+    <div class="part-tile ${oos(p)}" onclick="addToCart('${p.id}')">
+      <div class="pt-cat">${p.cat}</div>
+      <div class="pt-name">${p.name}</div>
+      <div class="pt-code">${p.code}${p.brand?` · ${p.brand}`:''}</div>
+      <div class="pt-bottom">
+        <div class="pt-price">${p.sell.toLocaleString()}</div>
+        ${pb(p)}
+      </div>
+    </div>`).join('');
+}
+
+function addToCart(partId){
+  const p=DB.parts.find(x=>x.id===partId);
+  if(!p||p.stock===0) return;
+  const ex=cart.find(c=>c.partId===partId);
+  if(ex){ if(ex.qty>=p.stock){ toast('Not enough stock!','error'); return; } ex.qty++; }
+  else cart.push({partId,name:p.name,code:p.code,price:p.sell,buyPrice:p.buy,qty:1,unit:p.unit||'pcs'});
+  renderCart();
+}
+
+function renderCart(){
+  const body=document.getElementById('cart-body');
+  if(!cart.length){ body.innerHTML='<div class="empty" style="padding:24px"><div class="empty-icon" style="font-size:36px">🛒</div><div class="empty-msg">Cart is empty</div></div>'; }
+  else {
+    body.innerHTML=cart.map((c,i)=>`
+      <div class="cart-item">
+        <div class="ci-info">
+          <div class="ci-name">${c.name}</div>
+          <div style="display:flex;gap:8px">
+            <span class="ci-code">${c.code}</span>
+            <span class="ci-price">${fmt(c.price)}</span>
+          </div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="cQty(${i},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="cQty(${i},1)">+</button>
+        </div>
+        <div class="ci-total">${fmt(c.price*c.qty)}</div>
+        <div class="ci-del" onclick="removeCart(${i})">×</div>
+      </div>`).join('');
+  }
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('cart-items-count').textContent=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cart-sub').textContent=fmt(total);
+  document.getElementById('cart-total').textContent=fmt(total);
+}
+
+function cQty(i,d){
+  const p=DB.parts.find(x=>x.id===cart[i].partId);
+  cart[i].qty=Math.max(1,Math.min(cart[i].qty+d,p?p.stock:999));
+  renderCart();
+}
+function removeCart(i){ cart.splice(i,1); renderCart(); }
+function clearCart(){ cart=[]; renderCart(); }
+function selPay(el){ document.querySelectorAll('.pay-opt').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); payMethod=el.dataset.m; }
+
+function completeSale(){
+  if(!cart.length){ toast('Cart is empty!','error'); return; }
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const profit=cart.reduce((a,c)=>a+(c.price-c.buyPrice)*c.qty,0);
+  const receipt='RCP-'+Date.now().toString(36).toUpperCase().substr(-6);
+  const sale={
+    id:uid(), receipt,
+    date:new Date().toISOString(),
+    customer:document.getElementById('cust-name').value.trim()||'Walk-in Customer',
+    phone:document.getElementById('cust-phone').value.trim(),
+    items:cart.map(c=>({partId:c.partId,name:c.name,code:c.code,price:c.price,buyPrice:c.buyPrice,qty:c.qty,unit:c.unit})),
+    total, profit, method:payMethod
+  };
+  // Deduct stock
+  cart.forEach(c=>{ const idx=DB.parts.findIndex(p=>p.id===c.partId); if(idx>=0) DB.parts[idx].stock=Math.max(0,DB.parts[idx].stock-c.qty); });
+  DB.sales.push(sale);
+  dbSave('sales'); dbSave('parts');
+  showReceipt(sale);
+  cart=[];
+  document.getElementById('cust-name').value='';
+  document.getElementById('cust-phone').value='';
+  renderCart(); renderPOS();
+  toast(`Sale complete — ${fmt(total)}`);
+}
+
+function showReceipt(sale){
+  const sup=DB.suppliers;
+  document.getElementById('receipt-bd').innerHTML=`
+    <div class="receipt-box">
+      <h2>AutoParts Pro</h2>
+      <div style="text-align:center;font-size:12px;color:#555;margin-bottom:8px">Vehicle Spare Parts · Nairobi CBD<br>Tel: 0700-XXX-XXX</div>
+      <hr class="receipt-hr">
+      <div>Receipt: <strong>${sale.receipt}</strong></div>
+      <div>Date: ${new Date(sale.date).toLocaleString('en-KE')}</div>
+      <div>Customer: ${sale.customer}${sale.phone?' · '+sale.phone:''}</div>
+      <div>Payment: ${sale.method}</div>
+      <hr class="receipt-hr">
+      <table style="width:100%;font-size:12px">
+        <tr style="border-bottom:1px solid #eee"><th style="text-align:left;padding:4px 0">Item</th><th>Qty</th><th style="text-align:right">Unit</th><th style="text-align:right">Total</th></tr>
+        ${sale.items.map(i=>`<tr><td style="padding:4px 0">${i.name}<br><span style="color:#888;font-size:10px">${i.code}</span></td><td style="text-align:center">${i.qty}</td><td style="text-align:right">${i.price.toLocaleString()}</td><td style="text-align:right">${(i.price*i.qty).toLocaleString()}</td></tr>`).join('')}
+      </table>
+      <hr class="receipt-hr">
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">
+        <span>TOTAL</span><span>KSh ${sale.total.toLocaleString()}</span>
+      </div>
+      <hr class="receipt-hr">
+      <div style="text-align:center;font-size:11px;color:#888;margin-top:6px">Asante! Thank you for your business.<br>Parts come with warranty as per manufacturer specs.</div>
+    </div>`;
+  openModal('m-receipt');
+}
+
+// ══════════════════════════════════════════════════════
+// SALES
+// ══════════════════════════════════════════════════════
+function renderSales(){
+  const dateF=document.getElementById('sales-date-f')?.value||'';
+  const methodF=document.getElementById('sales-method-f')?.value||'';
+  let rows=DB.sales.filter(s=>{
+    const d=!dateF||s.date.startsWith(dateF);
+    const m=!methodF||s.method===methodF;
+    return d&&m;
+  });
+  const rev=rows.reduce((a,s)=>a+s.total,0);
+  const prof=rows.reduce((a,s)=>a+s.profit,0);
+  document.getElementById('sl-rev').textContent=fmt(rev);
+  document.getElementById('sl-profit').textContent=fmt(prof);
+  document.getElementById('sl-txns').textContent=rows.length;
+  document.getElementById('sl-avg').textContent=fmt(rows.length?Math.round(rev/rows.length):0);
+
+  const tbody=document.getElementById('sales-tbody');
+  if(!rows.length){ tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">📭</div><div class="empty-msg">No transactions match your filters</div></div></td></tr>`; return; }
+  tbody.innerHTML=[...rows].reverse().map(s=>`<tr>
+    <td><span class="part-code">${s.receipt}</span></td>
+    <td style="font-size:12px;color:var(--text2)">${dtFmt(s.date)}</td>
+    <td>${s.customer}</td>
+    <td style="font-size:12px">${s.items.length} item(s)<br><span style="color:var(--text3)">${s.items.map(i=>i.name).join(', ').substr(0,45)}${s.items.map(i=>i.name).join(', ').length>45?'…':''}</span></td>
+    <td class="price-val">${fmt(s.total)}</td>
+    <td class="profit-val">+${fmt(s.profit)}</td>
+    <td>${payBadge(s.method)}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick='showReceipt(${JSON.stringify(s).replace(/'/g,"\\'")})'>Receipt</button></td>
+  </tr>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// REPORTS
+// ══════════════════════════════════════════════════════
+function renderReports(){
+  const totalRev=DB.sales.reduce((a,s)=>a+s.total,0);
+  const totalProfit=DB.sales.reduce((a,s)=>a+s.profit,0);
+  const margin=totalRev?((totalProfit/totalRev)*100).toFixed(1):0;
+  const invVal=DB.parts.reduce((a,p)=>a+p.buy*p.stock,0);
+  document.getElementById('r-rev').textContent=fmt(totalRev);
+  document.getElementById('r-rev-sub').textContent=DB.sales.length+' total transactions';
+  document.getElementById('r-profit').textContent=fmt(totalProfit);
+  document.getElementById('r-margin').textContent=margin+'% profit margin';
+  document.getElementById('r-invval').textContent=fmt(invVal);
+  document.getElementById('r-invval-sub').textContent=DB.parts.length+' distinct parts · at cost price';
+
+  // By method
+  const byM={};
+  DB.sales.forEach(s=>{ byM[s.method]=(byM[s.method]||0)+s.total; });
+  const maxM=Math.max(...Object.values(byM),1);
+  const mColors={Cash:'var(--emerald)','M-Pesa':'var(--sky)',Credit:'var(--rose)',Card:'var(--gold)'};
+  document.getElementById('r-by-method').innerHTML=Object.entries(byM).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`
+    <div class="progress-row">
+      <div class="progress-head"><span class="label">${m}</span><span class="val">${fmt(v)} (${totalRev?(v/totalRev*100).toFixed(0):0}%)</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${(v/maxM*100).toFixed(0)}%;background:${mColors[m]||'var(--gold)'}"></div></div>
+    </div>`).join('') || '<div class="empty"><div class="empty-icon">📊</div><div class="empty-msg">No data yet</div></div>';
+
+  // Top 5 parts
+  const pRev={};
+  DB.sales.forEach(s=>s.items.forEach(i=>{ if(!pRev[i.name]) pRev[i.name]={rev:0,qty:0}; pRev[i.name].rev+=i.price*i.qty; pRev[i.name].qty+=i.qty; }));
+  const top5=Object.entries(pRev).sort((a,b)=>b[1].rev-a[1].rev).slice(0,5);
+  const maxT=top5[0]?.[1].rev||1;
+  document.getElementById('r-top5').innerHTML=top5.length
+    ? top5.map(([n,d])=>`<div class="progress-row"><div class="progress-head"><span class="label">${n}</span><span class="val">${fmt(d.rev)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${(d.rev/maxT*100).toFixed(0)}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div><div style="font-size:11px;color:var(--text3);margin-top:2px">${d.qty} units sold</div></div>`).join('')
+    : '<div class="empty"><div class="empty-icon">🏆</div><div class="empty-msg">No data yet</div></div>';
+
+  // By category
+  const byCat={};
+  DB.sales.forEach(s=>s.items.forEach(i=>{ const p=DB.parts.find(x=>x.id===i.partId); const c=p?.cat||'Other'; byCat[c]=(byCat[c]||0)+i.price*i.qty; }));
+  const sortCat=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const maxCat=sortCat[0]?.[1]||1;
+  document.getElementById('r-by-cat').innerHTML=sortCat.length
+    ? sortCat.map(([c,v])=>`<div class="progress-row"><div class="progress-head"><span class="label">${c}</span><span class="val">${fmt(v)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${(v/maxCat*100).toFixed(0)}%;background:linear-gradient(90deg,var(--sky),#60c8f8)"></div></div></div>`).join('')
+    : '<div class="empty"><div class="empty-icon">📁</div><div class="empty-msg">No data yet</div></div>';
+
+  // Monthly chart (last 6 months)
+  const monthlyData={};
+  for(let i=5;i>=0;i--){
+    const d=new Date(); d.setMonth(d.getMonth()-i);
+    const key=d.toISOString().substr(0,7);
+    const label=d.toLocaleString('en-KE',{month:'short'});
+    const val=DB.sales.filter(s=>s.date.startsWith(key)).reduce((a,s)=>a+s.total,0);
+    monthlyData[key]={label,val};
+  }
+  const mVals=Object.values(monthlyData);
+  const maxMV=Math.max(...mVals.map(m=>m.val),1);
+  document.getElementById('r-monthly-chart').innerHTML=mVals.map(m=>`<div class="bar" style="height:${Math.max(6,(m.val/maxMV*100)).toFixed(0)}%" data-label="${fmt(m.val)}"></div>`).join('');
+  document.getElementById('r-monthly-labels').innerHTML=mVals.map(m=>`<span style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">${m.label}</span>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════════════════
+seedData();
+renderDashboard();
+
+// Clock
+setInterval(()=>{
+  const el=document.getElementById('dash-datetime');
+  if(el) el.textContent=new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'});
+},30000);
+</script>
+</body>
+</html>
